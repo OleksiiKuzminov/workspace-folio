@@ -1,0 +1,11 @@
+{
+  "name": "folio-eureka",
+  "owner": { "name": "FOLIO Eureka Team" },
+  "plugins": [
+    {
+      "name": "eureka-toolkit",
+      "source": "./plugins/eureka-toolkit",
+      "description": "Eureka team hooks + slash commands for Claude Code"
+    }
+  ]
+}
