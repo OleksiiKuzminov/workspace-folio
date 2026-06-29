@@ -12,15 +12,18 @@ mgr-applications, mgr-tenants, mgr-tenant-entitlements.
 
 ## Repos (relationships: see @WORKSPACE.md)
 - mgr-applications / mgr-tenants / mgr-tenant-entitlements — manager services (Spring Boot, Java 21)
-- folio-module-sidecar — auth proxy (Quarkus / Vert.x, Java 21)
-- mod-roles-keycloak / mod-users-keycloak / mod-login-keycloak — Keycloak-backed modules
-- eureka-setup — local dev CLI (Go);  eureka-platform-bootstrap — Docker Compose
+- mod-roles-keycloak / mod-users-keycloak / mod-login-keycloak — Keycloak-backed modules (Spring Boot, Java 21)
+- mod-scheduler — scheduled-job runner (Spring Boot 4, Java 21, Quartz)
+- folio-module-sidecar — per-module authz proxy (Quarkus / Vert.x, Java 21)
+- folio-kong — Kong API gateway, FOLIO-customized Docker image (routing)
+- folio-keycloak — Keycloak, FOLIO-customized Docker image (authN/Z)
 
 ## Always
 - Java 21 on all JVM modules. Per-repo build/test commands live in each repo's CLAUDE.md.
 - Stack conventions are in .claude/rules/ and load automatically by file path.
-- For symbol navigation on .java and .go files, prefer the LSP tool (go-to-definition,
+- For symbol navigation on .java files, prefer the LSP tool (go-to-definition,
   go-to-implementation, find-references, call hierarchy) over grep; use grep/glob for discovery.
+  folio-kong / folio-keycloak are Docker/config builds — use grep/glob there, not LSP.
 - Deep architecture reference: docs/eureka-platform-context.md — read it when you need module internals (Claude can @-import it; other tools open it on demand).
 - Trackers: Jira MGRAPPS / MGRTENANT / MGRENTITLE / EUREKA; Confluence FOLIJET, REL.
 

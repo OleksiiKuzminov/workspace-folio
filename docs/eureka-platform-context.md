@@ -9,8 +9,10 @@ Eureka is the next-generation FOLIO backend. It replaces the **Okapi** API gatew
 and its proprietary auth with industry-standard building blocks:
 
 - **Keycloak** — authentication and authorization (OIDC, realms per tenant, UMA
-  permissions). Replaces Okapi's bespoke permission model.
+  permissions). Replaces Okapi's bespoke permission model. Shipped here as the
+  FOLIO-customized `folio-keycloak` Docker image.
 - **Kong Gateway (OSS)** — request routing / API gateway. Replaces Okapi's routing.
+  Shipped here as the FOLIO-customized `folio-kong` Docker image.
 - **Per-module Quarkus sidecar** (`folio-module-sidecar`) — an authz proxy deployed
   next to each module that validates tokens and enforces permissions, so modules
   themselves stay auth-agnostic.
@@ -34,15 +36,16 @@ Orchestrates **entitlements** — enabling, upgrading, and revoking Applications
 tenant. Install/upgrade/revoke is run as an ordered sequence of **Stages** through
 **folio-flow-engine**, each Stage having a forward action and a compensating rollback.
 Flags like `ignoreErrors` and `purge` change stage behavior and are load-bearing.
-Publishes Kafka events (`CapabilityEvent`, `SystemUserEvent`) consumed downstream.
+Publishes Kafka events (`CapabilityEvent`, `EntitlementEvent`, `SystemUserEvent`)
+consumed downstream.
 
 ## Runtime request path
 
 ```
 client
-  └─> Kong (routing)
+  └─> folio-kong (routing)
         └─> folio-module-sidecar (ingress)
-              ├─ validate Keycloak JWT
+              ├─ validate Keycloak JWT (issued by folio-keycloak)
               ├─ enforce UMA permissions (RPT, Caffeine-cached)
               └─> wrapped module (business logic, auth-agnostic)
 ```
@@ -50,7 +53,7 @@ client
 The sidecar's **egress** path propagates required tokens/headers when a module calls
 another module.
 
-## Keycloak-backed modules
+## Application modules
 
 - **mod-roles-keycloak** — roles, capabilities, capability sets, policies. Uses a
   **dual-write** pattern: state is written to both PostgreSQL and Keycloak, with a
@@ -58,6 +61,12 @@ another module.
   preserved in any change. Consumes `CapabilityEvent` from mgr-tenant-entitlements.
 - **mod-users-keycloak** — user records bridged to Keycloak users.
 - **mod-login-keycloak** — login / credential flows backed by Keycloak.
+- **mod-scheduler** — runs scheduled jobs / timers. Spring Boot 4, Java 21,
+  **Quartz** (clustered execution), PostgreSQL, Kafka. Consumes `EntitlementEvent`
+  from mgr-tenant-entitlements to enable/disable a tenant's timers, and scheduled-job
+  resource events to register them. Executes each job as an authenticated HTTP call
+  routed through the gateway, using **Keycloak token impersonation** so the job runs
+  with the correct user context. Multi-tenancy via separate DB schemas.
 
 ## Cross-cutting patterns
 
@@ -67,13 +76,18 @@ another module.
   of entitlement orchestration.
 - **CQL → JPA** filtering via `JpaCqlRepository` in the Spring modules.
 
-## Local development
+## Platform infrastructure (Docker image builds, not JVM apps)
 
-- **eureka-setup** (`eureka-cli`, Go) provisions the local platform; config under
-  `~/.eureka/`. Requires Docker/Rancher with dockerd.
-- **eureka-platform-bootstrap** — Docker Compose for Keycloak, Kong, Kafka, PostgreSQL.
-- **app-platform-minimal / app-platform-complete / app-edge-complete** — application
-  bundles used to populate a local environment.
+- **folio-kong** — the FOLIO build of Kong Gateway. A Docker image layering
+  FOLIO-specific config on top of the official Kong image: environment settings in the
+  `Dockerfile`, config files under a `config/` dir, declarative routing managed with
+  **`deck`**, and the **`auth-headers-manager`** plugin enabled. Routes external
+  requests (Stripes UI, scripts) to the module sidecars. No Java/business logic to
+  navigate — treat changes as Dockerfile + Kong/`deck` configuration.
+- **folio-keycloak** — the FOLIO build of Keycloak (26.x). A Docker image bundling the
+  startup/config scripts and settings FOLIO expects (the stock Keycloak image is
+  missing them); may include custom **SPI providers**. Treat changes as Dockerfile +
+  config scripts (+ any SPI extension code).
 
 ## Trackers
 

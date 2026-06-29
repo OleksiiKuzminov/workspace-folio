@@ -4,10 +4,8 @@ set -euo pipefail
 # Hard requirement: git (clone + symlinks). Everything else is tool/step-specific and only
 # warned about — so a developer who uses ONLY OpenCode/Codex/Copilot can still run this.
 command -v git >/dev/null || { echo "Missing prerequisite: git"; exit 1; }
-for bin in java go; do   # java -> jdtls LSP;  go -> gopls LSP + eureka-cli
-  command -v "$bin" >/dev/null 2>&1 || echo "  (note: '$bin' not on PATH — needed for LSP / eureka-cli)"
-done
-# Local runs also need Docker/Rancher Desktop with dockerd enabled (eureka-setup + bootstrap).
+command -v java >/dev/null 2>&1 || echo "  (note: 'java' not on PATH — needed for the jdtls LSP)"
+# Local runs of folio-kong / folio-keycloak need Docker/Rancher Desktop with dockerd enabled.
 
 ORG="https://github.com/folio-org"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -39,7 +37,7 @@ if command -v claude >/dev/null 2>&1; then
   echo "==> Claude Code detected — registering marketplaces + installing the team plugin…"
   claude plugin marketplace add folio-org/folio-eureka-plugins || true
   claude plugin install eureka-toolkit@folio-eureka || true
-  claude plugin marketplace add Piebald-AI/claude-code-lsps || true   # jdtls/gopls LSP plugins (Claude only)
+  claude plugin marketplace add Piebald-AI/claude-code-lsps || true   # jdtls LSP plugin (Claude only)
 else
   echo "==> Claude Code not found — skipping its plugins (other tools read the committed config below)."
 fi
@@ -61,9 +59,7 @@ if [[ "$INSTALL_SUPERPOWERS" == "1" ]] && command -v claude >/dev/null 2>&1; the
   # Optional: keep team machines quiet — add `export SUPERPOWERS_DISABLE_TELEMETRY=1` to your shell profile.
 fi
 
-echo "==> Installing language servers for LSP (jdtls + gopls)…"
-# gopls (Go): ensure your Go bin dir (`go env GOBIN`, usually ~/go/bin) is on PATH.
-command -v gopls >/dev/null 2>&1 || go install golang.org/x/tools/gopls@latest
+echo "==> Installing the Java language server for LSP (jdtls)…"
 # jdtls (Eclipse JDT, Java): needs Java 21+ and JAVA_HOME set. The `jdtls` launcher
 # must end up on PATH; the install method varies by OS.
 if ! command -v jdtls >/dev/null 2>&1; then
@@ -105,6 +101,6 @@ cat <<'EOF'
 Tips:
   - ./ws-status.sh         → see which branch each repo is on
   - /context               → see how much context each MCP server / plugin is consuming
-  - claude --debug         → confirm the jdtls + gopls LSP servers initialized
-  - jdtls needs JAVA_HOME on a Java 21+ JDK, and `jdtls`/`gopls` on your PATH
+  - claude --debug         → confirm the jdtls LSP server initialized
+  - jdtls needs JAVA_HOME on a Java 21+ JDK, and `jdtls` on your PATH
 EOF
