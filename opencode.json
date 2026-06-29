@@ -7,5 +7,5 @@
     "context7":  { "type": "remote", "url": "https://mcp.context7.com/mcp" },
     "deepwiki":  { "type": "remote", "url": "https://mcp.deepwiki.com/mcp" }
   },
-  "lsp": { "java": { "command": ["jdtls"] }, "go": { "command": ["gopls", "serve"] } }
+  "lsp": { "java": { "command": ["jdtls"] } }
 }

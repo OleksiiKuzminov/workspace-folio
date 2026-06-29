@@ -11,16 +11,14 @@
     }
   },
   "enabledPlugins": {
-    "jdtls@claude-code-lsps": true,
-    "gopls@claude-code-lsps": true
+    "jdtls@claude-code-lsps": true
   },
   "enableAllProjectMcpServers": true,
   "permissions": {
     "allow": [
       "Bash(git:*)",
       "Bash(docker compose:*)",
-      "Bash(go build:*)",
-      "Bash(go test:*)",
+      "Bash(docker build:*)",
       "Bash(mvn:*)",
       "Bash(./gradlew:*)"
     ]

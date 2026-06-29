@@ -19,9 +19,10 @@ TARGET_PATH="${1:-}"
 repo_root="$(git -C "$(dirname "$TARGET_PATH")" rev-parse --show-toplevel 2>/dev/null || true)"
 [[ -z "$repo_root" ]] && exit 0     # not inside a git repo — don't block
 
-# Only gate risk paths (src/main of JVM modules; *.go for the CLI). Tune as needed.
+# Only gate risk paths (src/main of the JVM modules). folio-kong / folio-keycloak are
+# Docker/config builds with no unit-test gate, so they fall through. Tune as needed.
 case "$TARGET_PATH" in
-  *"/src/main/"*|*.go) ;;
+  *"/src/main/"*) ;;
   *) exit 0 ;;
 esac
 
@@ -35,8 +36,6 @@ elif [[ -x "$repo_root/gradlew" ]]; then
   BUILD_TEST_CMD="./gradlew check"
 elif [[ -f "$repo_root/pom.xml" ]]; then
   BUILD_TEST_CMD="mvn -q verify"
-elif [[ -f "$repo_root/go.mod" ]]; then
-  BUILD_TEST_CMD="go test ./..."
 else
   exit 0   # unknown project — don't block the edit
 fi

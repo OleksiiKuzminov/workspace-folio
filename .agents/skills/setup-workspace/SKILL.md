@@ -6,7 +6,7 @@ description: Set up the FOLIO Eureka workspace for a developer, cloning only the
 # Set up the workspace for a developer (with a chosen subset of repos)
 
 Goal: get a developer a working multi-tool workspace containing **only the repos they
-asked for**, not all twelve. Selection is persisted to a gitignored `repos.local.txt`
+asked for**, not the full set. Selection is persisted to a gitignored `repos.local.txt`
 that `setup.sh` prefers over the shared `repos.txt`, so it's personal and repeatable.
 
 ## 1. Confirm you're in the workspace root
@@ -19,9 +19,8 @@ The current directory must be the `folio-eureka-workspace` bootstrap repo — it
 ## 2. Get the repo selection
 Read the catalog from `repos.txt` and present it grouped (see `WORKSPACE.md`):
 - **Managers:** mgr-applications, mgr-tenants, mgr-tenant-entitlements
-- **Runtime:** folio-module-sidecar, eureka-platform-bootstrap
-- **Keycloak modules:** mod-roles-keycloak, mod-users-keycloak, mod-login-keycloak
-- **Tooling/bundles:** eureka-setup, app-platform-minimal, app-platform-complete, app-edge-complete
+- **Application modules:** mod-roles-keycloak, mod-users-keycloak, mod-login-keycloak, mod-scheduler
+- **Platform/gateway:** folio-module-sidecar, folio-kong, folio-keycloak
 
 Then determine the selection:
 - If the developer already named the repos, use those names verbatim.
@@ -46,7 +45,7 @@ mgr-tenants
 Run `./setup.sh`. It will:
 - detect `repos.local.txt` and clone only those repos (idempotent — safe to re-run),
 - wire the cross-tool symlinks (CLAUDE.md, .github/*, .claude/skills, .opencode/skills),
-- install the `jdtls`/`gopls` language servers and (for Claude) the team plugin.
+- install the `jdtls` Java language server and (for Claude) the team plugin.
 
 If the developer uses only OpenCode/Codex/Copilot, `setup.sh` still works — Claude-specific
 steps are skipped automatically.

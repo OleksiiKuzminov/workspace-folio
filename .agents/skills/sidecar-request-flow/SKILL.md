@@ -9,8 +9,9 @@ The sidecar is a per-module **authz proxy** (Quarkus / Vert.x). It wraps a modul
 module stays auth-agnostic. Reactive, event-loop code — no blocking on the event loop.
 
 ## Ingress (request coming in to the module)
-1. Kong routes the request to the sidecar.
-2. Sidecar **validates the Keycloak JWT** (signature, issuer, expiry, tenant/realm).
+1. Kong (the `folio-kong` gateway) routes the request to the sidecar.
+2. Sidecar **validates the Keycloak JWT** (issued by `folio-keycloak`; checks signature,
+   issuer, expiry, tenant/realm).
 3. Sidecar **enforces UMA permissions** — obtains/validates the **RPT** (Requesting Party
    Token) for the requested resource+scope. Results are **cached in Caffeine** keyed by the
    relevant identity + resource; respect the cache key and TTL.

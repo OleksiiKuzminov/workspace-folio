@@ -39,8 +39,8 @@ symlink checks out as a broken plain-text file on Windows when `core.symlinks` i
 
 `setup.sh` clones every module in `repos.txt` (idempotent), registers Claude marketplaces and
 installs the team plugin when Claude is present, optionally installs Superpowers
-(`INSTALL_SUPERPOWERS=1`, off by default), installs the `jdtls` + `gopls` language servers, and
-wires the cross-tool symlinks. Hard requirement: `git`. `java`/`go` are warned-about, not
+(`INSTALL_SUPERPOWERS=1`, off by default), installs the `jdtls` Java language server, and
+wires the cross-tool symlinks. Hard requirement: `git`. `java` is warned-about, not
 required — a developer using only OpenCode/Codex/Copilot can still run it.
 
 ## 3. `.mcp.json` — curated, committed, no secrets
@@ -66,8 +66,9 @@ Header-token servers, if ever added, use `${ENV_VAR}` interpolation — never in
 - `enableAllProjectMcpServers: true` auto-trusts the reviewed `.mcp.json` — gate changes to that
   file behind code review.
 - **Confirm your build tool** (Maven vs Gradle) per repo; keep the matching `allow` line.
-- **LSP** (`jdtls` + `gopls`) enabled for everyone on clone; `setup.sh` installs the binaries.
-  A dev can opt out locally without touching the committed file.
+- **LSP** (`jdtls`) enabled for everyone on clone; `setup.sh` installs the binary. The selected
+  repos are all Java or Docker/config, so no Go LSP. A dev can opt out locally without touching
+  the committed file.
 
 ## 5. Root instructions — `AGENTS.md` (canonical), `CLAUDE.md` symlinks to it
 
@@ -78,8 +79,8 @@ instead of hand-growing the file.
 
 ## 6. `.claude/rules/` — path-scoped detail
 
-`spring-modules.md`, `quarkus-sidecar.md`, `go-cli.md` — each with `globs` frontmatter so it loads
-only when a matching file is in play.
+`spring-modules.md`, `quarkus-sidecar.md`, `platform-infra.md` (folio-kong / folio-keycloak) —
+each with `globs` frontmatter so it loads only when a matching file is in play.
 
 ## 7. Per-repo `AGENTS.md`
 
@@ -127,7 +128,7 @@ stay per-tool but reuse the same binaries and skill content.
 | **Instructions** | `CLAUDE.md` (symlink → AGENTS.md) | `AGENTS.md` native (+CLAUDE.md fallback) | `AGENTS.md` native | `AGENTS.md` + `.github/copilot-instructions.md` (symlink) |
 | **Skills** | `.claude/skills/` (symlink → .agents/skills) | `.opencode/skills/` (symlink) | `.agents/skills/` native | Agent Skills (symlink-discoverable) |
 | **MCP** | `.mcp.json` | `opencode.json` → `mcp` | `.codex/config.toml` → `[mcp_servers]` | `.github/mcp.json` (symlink → .mcp.json) |
-| **LSP** | Piebald `jdtls`/`gopls` plugin | native `lsp` block | no user LSP config | native LSP / VS Code Java pack |
+| **LSP** | Piebald `jdtls` plugin | native `lsp` block | no user LSP config | native LSP / VS Code Java pack |
 | **Plugins / hooks** | marketplace + `settings.json` hooks | `.opencode/plugins/` | `codex plugin marketplace` + hooks | plugins + hooks |
 | **Superpowers** | per-tool install | per-tool install | per-tool install | per-tool install |
 

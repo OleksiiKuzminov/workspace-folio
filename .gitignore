@@ -1,10 +1,10 @@
-# Cloned module repos — separately-cloned by setup.sh, never nested-committed here
+# Cloned module repos — separately-cloned by setup.sh, never nested-committed here.
+# NOTE: list folio-* repos explicitly so we DON'T ignore folio-eureka-plugins/ (committed here).
 /mgr-*/
 /mod-*/
 /folio-module-sidecar/
-/eureka-setup/
-/eureka-platform-bootstrap/
-/app-*/
+/folio-kong/
+/folio-keycloak/
 
 # Personal / local overrides
 CLAUDE.local.md
