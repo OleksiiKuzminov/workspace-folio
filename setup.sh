@@ -13,7 +13,17 @@ ORG="https://github.com/folio-org"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"   # run everything from the workspace root, regardless of where this was invoked
 
-echo "==> Cloning Eureka module repos (idempotent)…"
+# Repo selection: a personal `repos.local.txt` (gitignored), if present, OVERRIDES the
+# curated `repos.txt` — so a developer can clone only the repos they work with. The
+# `setup-workspace` skill writes this file; you can also edit it by hand. Any folio-org
+# repo name is valid, not just the curated list.
+REPO_LIST="$ROOT/repos.txt"
+if [[ -f "$ROOT/repos.local.txt" ]]; then
+  REPO_LIST="$ROOT/repos.local.txt"
+  echo "==> Using personal repo selection: repos.local.txt"
+fi
+
+echo "==> Cloning selected Eureka repos (idempotent)…"
 while read -r repo; do
   [[ -z "$repo" || "$repo" == \#* ]] && continue
   if [[ -d "$ROOT/$repo/.git" ]]; then
@@ -23,7 +33,7 @@ while read -r repo; do
     echo "  - cloning $repo"
     git -C "$ROOT" clone "$ORG/$repo.git"
   fi
-done < "$ROOT/repos.txt"
+done < "$REPO_LIST"
 
 if command -v claude >/dev/null 2>&1; then
   echo "==> Claude Code detected — registering marketplaces + installing the team plugin…"

@@ -24,7 +24,16 @@ mgr-applications, mgr-tenants, mgr-tenant-entitlements.
 - Deep architecture reference: docs/eureka-platform-context.md — read it when you need module internals (Claude can @-import it; other tools open it on demand).
 - Trackers: Jira MGRAPPS / MGRTENANT / MGRENTITLE / EUREKA; Confluence FOLIJET, REL.
 
+## How to work (lean code, surgical changes)
+- Think before coding: state assumptions; if ambiguous, present the options instead of
+  guessing; confirm what "done" looks like before starting.
+- The best code is the code you never wrote. Before writing, climb the ladder: does this
+  need to exist? Is there a stdlib / platform / existing-dependency answer? Can it be one
+  line? Then write the minimum that works — nothing speculative.
+- Surgical changes: touch only what the task needs; clean up only your own mess. Don't
+  refactor unrelated code.
+- Never cut corners on: input validation at trust boundaries, error handling, security,
+  and accessibility — "minimal" is never an excuse to drop these.
+
 ## Don't
 - Don't assume cross-repo context — a session only knows what it has read this session.
-- Don't make architectural decisions silently; when two approaches are viable, present both.
-- Don't refactor unrelated code; keep changes minimal and scoped to the task.

@@ -15,6 +15,7 @@ body). Add new skills here — never in the plugins repo — so every tool stays
 Code writing internal `.system/` files into the shared dir.
 
 ## Current skills
+- `setup-workspace` — clone a chosen subset of Eureka repos + bootstrap the workspace
 - `entitlement-flow-debugging` — mgr-tenant-entitlements flow/rollback debugging
 - `mod-roles-keycloak-dual-write` — dual-write (PostgreSQL + Keycloak) change checklist
 - `sidecar-request-flow` — folio-module-sidecar ingress/egress auth flow
