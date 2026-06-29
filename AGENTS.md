@@ -39,7 +39,12 @@ mgr-applications, mgr-tenants, mgr-tenant-entitlements.
   go-to-implementation, find-references, call hierarchy) over grep; use grep/glob for discovery.
   folio-kong / folio-keycloak are Docker/config builds — use grep/glob there, not LSP.
 - Deep architecture reference: docs/eureka-platform-context.md — read it when you need module internals (Claude can @-import it; other tools open it on demand).
-- Trackers: Jira MGRAPPS / MGRTENANT / MGRENTITLE / EUREKA; Confluence FOLIJET, REL.
+- Use the **context7** MCP for current library/framework docs (Spring Boot, Quarkus, Keycloak,
+  Kong, Liquibase) instead of relying on memory, and the **deepwiki** MCP for architecture Q&A
+  on folio-org repos not cloned this session. Reach for them rather than guessing.
+- Trackers — one Jira project per repo: APPPOCTOOL, MGRAPPS, MGRTENANT, MGRENTITLE, MODSCHED,
+  MODROLESKC, MODUSERSKC, MODLOGINKC, MODSIDECAR, KONG, KEYCLOAK; plus EUREKA (platform-wide).
+  Confluence: FOLIJET, REL.
 
 ## How to work (lean code, surgical changes)
 - Think before coding: state assumptions; if ambiguous, present the options instead of

@@ -55,5 +55,16 @@ client ──> folio-kong (route) ──> folio-module-sidecar (ingress)
 ```
 
 ## Trackers
-- Jira: `MGRAPPS`, `MGRTENANT`, `MGRENTITLE`, `EUREKA`
+
+Jira — one project per repo (plus the platform-wide `EUREKA`):
+
+| Repo | Jira | Repo | Jira |
+|---|---|---|---|
+| applications-poc-tools | `APPPOCTOOL` | mod-users-keycloak | `MODUSERSKC` |
+| mgr-applications | `MGRAPPS` | mod-login-keycloak | `MODLOGINKC` |
+| mgr-tenants | `MGRTENANT` | folio-module-sidecar | `MODSIDECAR` |
+| mgr-tenant-entitlements | `MGRENTITLE` | folio-kong | `KONG` |
+| mod-scheduler | `MODSCHED` | folio-keycloak | `KEYCLOAK` |
+| mod-roles-keycloak | `MODROLESKC` | platform-wide | `EUREKA` |
+
 - Confluence: `FOLIJET`, `REL`

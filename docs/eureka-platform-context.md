@@ -105,6 +105,9 @@ another module.
 
 ## Trackers
 
-- Jira: `MGRAPPS` (mgr-applications), `MGRTENANT` (mgr-tenants),
-  `MGRENTITLE` (mgr-tenant-entitlements), `EUREKA` (platform-wide).
+- Jira, one project per repo: `APPPOCTOOL` (applications-poc-tools),
+  `MGRAPPS` (mgr-applications), `MGRTENANT` (mgr-tenants), `MGRENTITLE` (mgr-tenant-entitlements),
+  `MODSCHED` (mod-scheduler), `MODROLESKC` (mod-roles-keycloak), `MODUSERSKC` (mod-users-keycloak),
+  `MODLOGINKC` (mod-login-keycloak), `MODSIDECAR` (folio-module-sidecar), `KONG` (folio-kong),
+  `KEYCLOAK` (folio-keycloak); plus `EUREKA` (platform-wide).
 - Confluence: `FOLIJET`, `REL`.
