@@ -1,0 +1,12 @@
+mgr-applications
+mgr-tenants
+mgr-tenant-entitlements
+folio-module-sidecar
+mod-roles-keycloak
+mod-users-keycloak
+mod-login-keycloak
+eureka-setup
+eureka-platform-bootstrap
+app-platform-minimal
+app-platform-complete
+app-edge-complete

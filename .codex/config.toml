@@ -1,0 +1,14 @@
+# Codex MCP servers (project-scoped; loads only in a *trusted* project).
+# Let `codex mcp add` write these if you prefer not to hand-edit TOML.
+
+[mcp_servers.atlassian]
+url = "https://mcp.atlassian.com/v1/mcp"
+
+[mcp_servers.github]
+url = "https://api.githubcopilot.com/mcp/"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"
+
+[mcp_servers.deepwiki]
+url = "https://mcp.deepwiki.com/mcp"
