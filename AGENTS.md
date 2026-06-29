@@ -2,7 +2,15 @@
 
 This directory is a bootstrap workspace, NOT a code repo. Each subdirectory is a
 separately-cloned FOLIO repo. Before any git operation, confirm the repo root with
-`git rev-parse --show-toplevel`. State which repo you're working in.
+`git rev-parse --show-toplevel`. State which repo you're working in. Prefer a repo's
+own AGENTS.md / README when it's more specific than this file.
+
+## Communication
+- Short, direct, content-dense — no padding, praise, or narrative summaries.
+- Yes/no questions: lead with `Yes` / `No` / `Mostly`, then only the essential rationale.
+- Routine answers: 1–3 short paragraphs or a few bullets; don't restate obvious context.
+- Code review: lead with concrete findings + file refs; if clean, say so and stop (flag any real residual risk).
+- Expand only when asked, the task is high-risk, or correctness needs it.
 
 ## What Eureka is
 Next-gen FOLIO backend replacing the Okapi gateway with Keycloak (authN/Z),
@@ -17,9 +25,13 @@ mgr-applications, mgr-tenants, mgr-tenant-entitlements.
 - folio-module-sidecar — per-module authz proxy (Quarkus / Vert.x, Java 21)
 - folio-kong — Kong API gateway, FOLIO-customized Docker image (routing)
 - folio-keycloak — Keycloak, FOLIO-customized Docker image (authN/Z)
+- applications-poc-tools — shared auth / integration / testing foundation (Java); check it
+  first when an auth, security, or test pattern recurs across repos
 
 ## Always
 - Java 21 on all JVM modules. Per-repo build/test commands live in each repo's CLAUDE.md.
+- gh auth is usually repo-local (`.envrc` → `GH_TOKEN`) — verify the active token for the
+  current dir before PR/Actions work; don't assume global `gh auth`.
 - Stack conventions are in .claude/rules/ and load automatically by file path.
 - For symbol navigation on .java files, prefer the LSP tool (go-to-definition,
   go-to-implementation, find-references, call hierarchy) over grep; use grep/glob for discovery.

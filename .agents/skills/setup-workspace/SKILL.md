@@ -18,6 +18,7 @@ The current directory must be the `folio-eureka-workspace` bootstrap repo — it
 
 ## 2. Get the repo selection
 Read the catalog from `repos.txt` and present it grouped (see `WORKSPACE.md`):
+- **Foundation:** applications-poc-tools (shared auth/integration/test code)
 - **Managers:** mgr-applications, mgr-tenants, mgr-tenant-entitlements
 - **Application modules:** mod-roles-keycloak, mod-users-keycloak, mod-login-keycloak, mod-scheduler
 - **Platform/gateway:** folio-module-sidecar, folio-kong, folio-keycloak

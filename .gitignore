@@ -1,5 +1,6 @@
 # Cloned module repos — separately-cloned by setup.sh, never nested-committed here.
 # NOTE: list folio-* repos explicitly so we DON'T ignore folio-eureka-plugins/ (committed here).
+/applications-poc-tools/
 /mgr-*/
 /mod-*/
 /folio-module-sidecar/

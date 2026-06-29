@@ -25,7 +25,8 @@ descriptors). Applications are the unit of install/upgrade for a tenant.
 ### mgr-applications
 Registry of **Application Descriptors**: which modules (and which interface versions)
 make up an application. The source of truth other managers query when resolving what
-to install. Spring Boot, PostgreSQL.
+to install, and the main discovery/bootstrap source for runtime routing. Spring Boot,
+PostgreSQL.
 
 ### mgr-tenants
 Owns tenant lifecycle and lookup. Each tenant maps to a Keycloak realm. Other services
@@ -67,6 +68,13 @@ another module.
   resource events to register them. Executes each job as an authenticated HTTP call
   routed through the gateway, using **Keycloak token impersonation** so the job runs
   with the correct user context. Multi-tenancy via separate DB schemas.
+
+## Shared foundation
+
+- **applications-poc-tools** — shared auth, integration, and testing helpers plus
+  reusable foundation code used across the managers and modules. When the same auth,
+  security, or test pattern shows up in more than one repo, look here first before
+  re-implementing.
 
 ## Cross-cutting patterns
 

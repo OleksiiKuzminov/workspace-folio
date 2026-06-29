@@ -1,6 +1,6 @@
 ---
 description: Conventions for Spring Boot manager services and application modules
-globs: ["mgr-applications/**", "mgr-tenants/**", "mgr-tenant-entitlements/**", "mod-*-keycloak/**", "mod-scheduler/**"]
+globs: ["applications-poc-tools/**", "mgr-applications/**", "mgr-tenants/**", "mgr-tenant-entitlements/**", "mod-*-keycloak/**", "mod-scheduler/**"]
 ---
 
 # Spring Boot module conventions (Eureka)
@@ -17,3 +17,6 @@ globs: ["mgr-applications/**", "mgr-tenants/**", "mgr-tenant-entitlements/**", "
   enable/disable a tenant's jobs and runs each job as an authenticated call with Keycloak
   token impersonation. Preserve the impersonation/user-context path and Quartz job identity.
 - Tests: JUnit 5 + Mockito with strict stubbing (no lenient mode); Arrange-Act-Assert.
+- Single integration test: `mvn failsafe:integration-test -Dit.test=**/<TestClass>.java` — NOT
+  `mvn verify -Dit.test=...`, which Failsafe config may expand to the whole IT suite. Adding
+  `-Dcheckstyle.skip` during local TDD/debugging to focus on the failure is fine.

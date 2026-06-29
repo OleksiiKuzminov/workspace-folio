@@ -7,11 +7,17 @@ session-agnostic index; deep internals live in `docs/eureka-platform-context.md`
 > Reminder: a session only knows the repos it has actually read. This file tells
 > you which repo to open for a given concern — it is not a substitute for reading.
 
+## Shared foundation
+
+| Repo | Role | Stack |
+|---|---|---|
+| `applications-poc-tools` | Shared auth / integration / testing foundation + reusable code. Inspect early when an auth/security/test pattern recurs across repos | Java |
+
 ## Manager services (Spring Boot, Java 21)
 
 | Repo | Role | Key dependencies |
 |---|---|---|
-| `mgr-applications` | Registry of Application Descriptors (groups of modules + interfaces) | PostgreSQL |
+| `mgr-applications` | Registry of Application Descriptors (groups of modules + interfaces); main discovery/bootstrap source for runtime routing | PostgreSQL |
 | `mgr-tenants` | Tenant lifecycle + tenant lookup | PostgreSQL, Keycloak (realm per tenant) |
 | `mgr-tenant-entitlements` | Enable/upgrade/revoke Applications for tenants | mgr-applications, mgr-tenants, folio-flow-engine, Kafka |
 

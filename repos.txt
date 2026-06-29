@@ -1,3 +1,4 @@
+applications-poc-tools
 mgr-applications
 mgr-tenants
 mgr-tenant-entitlements
