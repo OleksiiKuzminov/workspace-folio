@@ -32,6 +32,8 @@ mgr-applications, mgr-tenants, mgr-tenant-entitlements.
 - Java 21 on all JVM modules. Per-repo build/test commands live in each repo's CLAUDE.md.
 - gh auth is usually repo-local (`.envrc` → `GH_TOKEN`) — verify the active token for the
   current dir before PR/Actions work; don't assume global `gh auth`.
+- Superpowers (if enabled): when its `using-git-worktrees` skill offers to set up an isolated
+  worktree, decline — work in place. (No worktrees; there's no config flag, only the prompt.)
 - Stack conventions are in .claude/rules/ and load automatically by file path.
 - For symbol navigation on .java files, prefer the LSP tool (go-to-definition,
   go-to-implementation, find-references, call hierarchy) over grep; use grep/glob for discovery.

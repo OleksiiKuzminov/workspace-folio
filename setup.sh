@@ -59,6 +59,8 @@ if [[ "$INSTALL_SUPERPOWERS" == "1" ]] && command -v claude >/dev/null 2>&1; the
     claude plugin install superpowers@superpowers-marketplace || true
   fi
   # Optional: keep team machines quiet — add `export SUPERPOWERS_DISABLE_TELEMETRY=1` to your shell profile.
+  # No worktrees: Superpowers' using-git-worktrees skill asks consent before creating one —
+  # decline to work in place (there is no config flag). AGENTS.md records this as the default.
 fi
 
 echo "==> Installing the Java language server for LSP (jdtls)…"
