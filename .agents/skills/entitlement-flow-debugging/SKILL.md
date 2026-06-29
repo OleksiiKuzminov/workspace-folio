@@ -21,9 +21,13 @@ compensating rollback. Failures are about *which stage failed* and *whether roll
 - For the failing Stage, read both the forward action and its rollback. A "stuck" tenant
   is usually a forward action that partially applied and a rollback that didn't fully undo.
 - Cross-check downstream effects: entitlements publish Kafka events — `CapabilityEvent` →
-  `mod-roles-keycloak` (roles/capabilities) and `EntitlementEvent` → `mod-scheduler`
-  (enable/disable the tenant's timers). A flow that "succeeded" but left roles or scheduled
-  jobs wrong may be a consumer issue, not a flow issue — check the outbox/relay and the consumer.
+  `mod-roles-keycloak` (roles/capabilities), `ScheduledJobEvent` + `EntitlementEvent` →
+  `mod-scheduler` (register / enable / disable timers), `SystemUserEvent` → system-user
+  provisioning. A flow that "succeeded" but left roles or scheduled jobs wrong may be a
+  consumer issue, not a flow issue — check the outbox/relay and the consumer.
+- Rollback (when `ignoreErrors=false`) undoes the whole install: uninstalls modules, deletes
+  the created Kong routes, and deletes the created Keycloak resources. A "stuck" tenant is
+  often one of those three only partially undone — check all three, not just the DB.
 
 ## Common failure shapes
 - **Partial apply, no rollback**: `ignoreErrors=true` let the flow continue past a failed

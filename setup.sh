@@ -35,7 +35,9 @@ done < "$REPO_LIST"
 
 if command -v claude >/dev/null 2>&1; then
   echo "==> Claude Code detected — registering marketplaces + installing the team plugin…"
-  claude plugin marketplace add folio-org/folio-eureka-plugins || true
+  # The eureka-toolkit marketplace is bundled in THIS repo (folio-eureka-plugins/), not a
+  # separate GitHub repo — register it from the local path so it installs on clone.
+  claude plugin marketplace add "$ROOT/folio-eureka-plugins" || true
   claude plugin install eureka-toolkit@folio-eureka || true
   claude plugin marketplace add Piebald-AI/claude-code-lsps || true   # jdtls LSP plugin (Claude only)
 else

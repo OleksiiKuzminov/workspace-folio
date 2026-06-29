@@ -41,11 +41,13 @@ session-agnostic index; deep internals live in `docs/eureka-platform-context.md`
 ## Event & data flow (high level)
 
 ```
-mgr-tenant-entitlements ──(folio-flow-engine Stages)──> install/upgrade/revoke
+mgr-tenant-entitlements ──(folio-flow-engine Stages, rollback on failure)──> install/upgrade/revoke
         │  publishes Kafka
-        ├── CapabilityEvent  ──> mod-roles-keycloak (roles/capabilities)
-        ├── EntitlementEvent ──> mod-scheduler (enable/disable timers)
-        └── SystemUserEvent  ──> (system-user provisioning)
+        ├── CapabilityEvent              ──> mod-roles-keycloak (roles/capabilities)
+        ├── ScheduledJobEvent + EntitlementEvent ──> mod-scheduler (register / enable / disable timers)
+        └── SystemUserEvent              ──> (system-user provisioning)
+
+mgr-applications ──(KongDiscoveryListener: services + routes from module descriptors)──> folio-kong
 
 client ──> folio-kong (route) ──> folio-module-sidecar (ingress)
                                       │  validate JWT + UMA via folio-keycloak

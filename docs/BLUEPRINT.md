@@ -28,7 +28,7 @@ You create **two repos**:
 ## 1. Workspace repo layout
 
 See the repo tree itself — `AGENTS.md`, `CLAUDE.md` (symlink), `WORKSPACE.md`, `setup.sh`,
-`repos.txt`, `ws-status.sh`, `scripts/pretool-tests.sh`, `.agents/skills/`, `.mcp.json`,
+`repos.txt`, `ws-status.sh`, `scripts/posttest.sh`, `.agents/skills/`, `.mcp.json`,
 `opencode.json`, `.codex/config.toml`, `.github/` (symlinks), `.claude/` (settings + rules +
 skills symlinks), `.opencode/skills/`, `docs/`, `.gitignore`, and the cloned module dirs.
 
@@ -90,7 +90,7 @@ Tiny — stack, commands, neighbors — committed in each module as `AGENTS.md` 
 ## 8. `folio-eureka-plugins` — Claude-specific hooks + commands
 
 A marketplace (git repo + manifest). Carries only the Claude-specific bits that don't port: a
-`PreToolUse` test hook (thin wrapper over the shared `scripts/pretool-tests.sh`) and slash
+opt-in `PostToolUse` test hook (thin wrapper over the shared `scripts/posttest.sh`) and slash
 commands. **Skill content lives in `.agents/skills/`, not here** — that's what keeps all four
 tools in sync. Version `plugin.json` with semver.
 

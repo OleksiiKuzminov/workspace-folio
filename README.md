@@ -12,8 +12,8 @@ workspace-wide context while each module stays a normal, separately-cloned repo.
 ## Quick start
 
 ```bash
-git clone https://github.com/folio-org/folio-eureka-workspace
-cd folio-eureka-workspace
+git clone https://github.com/OleksiiKuzminov/workspace-folio
+cd workspace-folio
 ./setup.sh           # clones all module repos + wires symlinks + installs tooling
 claude               # (or opencode / codex / copilot) — start from the workspace root
 /mcp                 # one-time: OAuth into Atlassian + GitHub
@@ -37,7 +37,7 @@ OpenCode, and Copilot read natively; Claude Code reads `CLAUDE.md`, so `setup.sh
 | `setup.sh` | One-command bootstrap: clone-all, symlinks, per-tool installs |
 | `repos.txt` | Module repo list `setup.sh` reads |
 | `ws-status.sh` | Per-repo branch/dirty status (workspace doesn't manage branches) |
-| `scripts/pretool-tests.sh` | Shared test-gate logic; each tool's hook calls this |
+| `scripts/posttest.sh` | Shared post-edit test gate (opt-in via `EUREKA_TEST_HOOK=1`); each tool's hook calls this |
 | `.agents/skills/` | Canonical skills (single source for all four tools) |
 | `.mcp.json` / `opencode.json` / `.codex/config.toml` | Per-tool MCP config (no secrets) |
 | `.claude/settings.json` | Marketplaces, permissions, LSP plugins (committed) |

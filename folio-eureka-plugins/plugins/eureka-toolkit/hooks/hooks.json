@@ -1,12 +1,12 @@
 {
   "hooks": {
-    "PreToolUse": [
+    "PostToolUse": [
       {
         "matcher": "Edit|Write",
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/pretooluse-tests.sh"
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/posttooluse-tests.sh"
           }
         ]
       }

@@ -10,10 +10,10 @@ asked for**, not the full set. Selection is persisted to a gitignored `repos.loc
 that `setup.sh` prefers over the shared `repos.txt`, so it's personal and repeatable.
 
 ## 1. Confirm you're in the workspace root
-The current directory must be the `folio-eureka-workspace` bootstrap repo — it has
-`setup.sh` and `repos.txt`. If not:
+The current directory must be the workspace bootstrap repo — it has `setup.sh` and
+`repos.txt`. If not:
 - `git rev-parse --show-toplevel` to locate it, or
-- tell the developer to `git clone https://github.com/folio-org/folio-eureka-workspace`
+- tell the developer to `git clone https://github.com/OleksiiKuzminov/workspace-folio`
   and run this skill from inside it.
 
 ## 2. Get the repo selection

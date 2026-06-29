@@ -1,7 +1,7 @@
 {
   "extraKnownMarketplaces": {
     "folio-eureka": {
-      "source": { "source": "github", "repo": "folio-org/folio-eureka-plugins" }
+      "source": { "source": "directory", "path": "./folio-eureka-plugins" }
     },
     "superpowers-marketplace": {
       "source": { "source": "github", "repo": "obra/superpowers-marketplace" }

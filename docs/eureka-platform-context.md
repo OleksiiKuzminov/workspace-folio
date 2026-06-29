@@ -25,8 +25,11 @@ descriptors). Applications are the unit of install/upgrade for a tenant.
 ### mgr-applications
 Registry of **Application Descriptors**: which modules (and which interface versions)
 make up an application. The source of truth other managers query when resolving what
-to install, and the main discovery/bootstrap source for runtime routing. Spring Boot,
-PostgreSQL.
+to install, and the main discovery/bootstrap source for runtime routing. It pushes module
+discovery into **Kong** via a `KongDiscoveryListener` — upserting Kong services from a
+module's location and creating routes from the module descriptor's handlers (gated by
+`routemanagement.enable`; `FAR_MODE`/registry-only mode disables Kong integration). Spring
+Boot 4, PostgreSQL.
 
 ### mgr-tenants
 Owns tenant lifecycle and lookup. Each tenant maps to a Keycloak realm. Other services
@@ -36,9 +39,12 @@ resolve tenant context through it.
 Orchestrates **entitlements** — enabling, upgrading, and revoking Applications for a
 tenant. Install/upgrade/revoke is run as an ordered sequence of **Stages** through
 **folio-flow-engine**, each Stage having a forward action and a compensating rollback.
-Flags like `ignoreErrors` and `purge` change stage behavior and are load-bearing.
-Publishes Kafka events (`CapabilityEvent`, `EntitlementEvent`, `SystemUserEvent`)
-consumed downstream.
+Flags like `ignoreErrors` and `purge` change stage behavior and are load-bearing: with
+`ignoreErrors=false` (default) a stage failure triggers rollback that returns the system to
+its initial state — uninstalling installed modules, deleting created Kong routes, and
+deleting created Keycloak resources. Publishes Kafka events consumed downstream:
+`CapabilityEvent` → mod-roles-keycloak, `ScheduledJobEvent` + `EntitlementEvent` →
+mod-scheduler, `SystemUserEvent` → system-user provisioning.
 
 ## Runtime request path
 
@@ -63,9 +69,9 @@ another module.
 - **mod-users-keycloak** — user records bridged to Keycloak users.
 - **mod-login-keycloak** — login / credential flows backed by Keycloak.
 - **mod-scheduler** — runs scheduled jobs / timers. Spring Boot 4, Java 21,
-  **Quartz** (clustered execution), PostgreSQL, Kafka. Consumes `EntitlementEvent`
-  from mgr-tenant-entitlements to enable/disable a tenant's timers, and scheduled-job
-  resource events to register them. Executes each job as an authenticated HTTP call
+  **Quartz** (clustered execution), PostgreSQL, Kafka. Consumes `ScheduledJobEvent`
+  (from `_timer` interfaces in a module descriptor) to register jobs and `EntitlementEvent`
+  to enable/disable a tenant's timers. Executes each job as an authenticated HTTP call
   routed through the gateway, using **Keycloak token impersonation** so the job runs
   with the correct user context. Multi-tenancy via separate DB schemas.
 

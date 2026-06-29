@@ -1,6 +1,6 @@
 {
   "name": "eureka-toolkit",
   "version": "0.1.0",
-  "description": "FOLIO Eureka Claude Code extras: pre-edit test hook + module-scaffold command (skills live in .agents/skills/)",
+  "description": "FOLIO Eureka Claude Code extras: opt-in post-edit test hook + module-scaffold command (skills live in .agents/skills/)",
   "author": { "name": "Eureka Team" }
 }
