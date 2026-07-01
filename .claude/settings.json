@@ -1,19 +1,4 @@
 {
-  "extraKnownMarketplaces": {
-    "folio-eureka": {
-      "source": { "source": "directory", "path": "./folio-eureka-plugins" }
-    },
-    "superpowers-marketplace": {
-      "source": { "source": "github", "repo": "obra/superpowers-marketplace" }
-    },
-    "claude-code-lsps": {
-      "source": { "source": "github", "repo": "Piebald-AI/claude-code-lsps" }
-    }
-  },
-  "enabledPlugins": {
-    "jdtls@claude-code-lsps": true
-  },
-  "enableAllProjectMcpServers": true,
   "permissions": {
     "allow": [
       "Bash(git:*)",
@@ -22,5 +7,29 @@
       "Bash(mvn:*)",
       "Bash(./gradlew:*)"
     ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledPlugins": {
+    "jdtls@claude-code-lsps": true
+  },
+  "extraKnownMarketplaces": {
+    "folio-eureka": {
+      "source": {
+        "source": "directory",
+        "path": "./folio-eureka-plugins"
+      }
+    },
+    "superpowers-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers-marketplace"
+      }
+    },
+    "claude-code-lsps": {
+      "source": {
+        "source": "github",
+        "repo": "Piebald-AI/claude-code-lsps"
+      }
+    }
   }
 }
